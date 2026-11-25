@@ -1,33 +1,33 @@
 flowchart TD
-    root["Repository Root (.)"]
+    root["."]
 
-    subgraph dirs["Directories"]
-        assets["assets/<br/>Visual assets (e.g., technest-banner.png)"]
-        data["data/<br/>Generated sample documents, tenders & answer keys"]
-        tests["tests/<br/>Automated pytest unit & integration tests"]
+    subgraph directories["Directories"]
+        d1["assets/<br/>Visual assets (e.g., technest-banner.png)"]
+        d2["data/<br/>Generated sample documents, tenders, and answer keys"]
+        d3["tests/<br/>Automated pytest unit and integration tests"]
     end
 
-    subgraph infra["Infrastructure & Config"]
-        compose["docker-compose.yml<br/>PostgreSQL, Qdrant & Mailpit services"]
-        reqs["requirements.txt<br/>Python 3.12 dependencies"]
+    subgraph config["Infrastructure and Config"]
+        i1["docker-compose.yml<br/>Local PostgreSQL, Qdrant, and Mailpit services"]
+        i2["requirements.txt<br/>Python 3.12 dependencies"]
     end
 
-    subgraph scripts["Core Scripts & Modules"]
-        seed["seed_data.py<br/>Sample data & database seeder"]
-        llm["first_llm_call.py<br/>Groq / Ollama connectivity smoke test"]
-        rag["policy_rag.py<br/>Document indexing & RAG"]
-        sql["product_queries.py<br/>Read-only parameterized SQL lookups"]
-        mcp["mcp_server.py<br/>Read-only product/document MCP 2.x stdio server"]
-        eval["rag_evaluation.py<br/>Named RAG evaluation suite"]
+    subgraph code["Modules and Scripts"]
+        s1["seed_data.py<br/>Sample data and database seeder"]
+        s2["first_llm_call.py<br/>Groq/Ollama connectivity smoke test"]
+        s3["policy_rag.py<br/>Document indexing and RAG"]
+        s4["product_queries.py<br/>Read-only parameterized SQL lookups"]
+        s5["mcp_server.py<br/>Read-only product/document MCP 2.x stdio server"]
+        s6["rag_evaluation.py<br/>Named RAG evaluation suite"]
     end
 
-    root --> dirs
-    root --> infra
-    root --> scripts
+    root --> directories
+    root --> config
+    root --> code
 
-    seed --> data
-    rag --> data
-    mcp --> sql
-    mcp --> rag
-    eval --> rag
-    tests --> mcp
+    s1 --> d2
+    s3 --> d2
+    s5 --> s4
+    s5 --> s3
+    s6 --> s3
+    d3 --> s5
